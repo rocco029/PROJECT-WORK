@@ -1,0 +1,43 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Registrazione Utente</h2>
+
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit()">
+      <div class="input-group">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required minlength="3" [(ngModel)]="nome" #nomeCtrl="ngModel">
+        <div class="error-message" *ngIf="nomeCtrl.invalid && nomeCtrl.touched">Il nome deve avere almeno 3 caratteri</div>
+
+      </div>
+
+      <div class="input-group">
+        <label for="cognome">Cognome</label>
+        <input type="text" id="cognome" name="cognome" required minlength="3" [(ngModel)]="cognome" #cognomeCtrl="ngModel">
+        <div class="error-message" *ngIf="cognomeCtrl.invalid && cognomeCtrl.touched">Il cognome deve avere almeno 3 caratteri</div>
+
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required email  [(ngModel)]="email" #emailCtrl="ngModel">
+        <div class = "error-message" *ngIf="serverErrorMessage"> {{serverErrorMessage}} </div>
+      <div class="error-message" *ngIf="emailCtrl.invalid && emailCtrl.touched">Email non valida</div>
+
+
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="8" [(ngModel)]="password" #passCtrl="ngModel">
+        <div class="error-message" *ngIf="passCtrl.invalid && passCtrl.touched">La password deve avere almeno 8 caratteri</div>
+
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="registerForm.invalid">Registrati</button>
+    </form>
+
+    <div class="forgot-password">
+      Hai già un account? <a routerLink ="/login">Accedi qui</a>
+    </div>
+  </div>
+</div>

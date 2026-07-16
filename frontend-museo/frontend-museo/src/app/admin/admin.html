@@ -1,0 +1,661 @@
+<div class ="container">
+<div class="filtri-wrapper">
+
+  <button class="btn-filtri" (click)="toggleMenu()">
+    Filtri
+  </button>
+
+  <div class="filtri-menu" *ngIf="menuFiltriAperto">
+
+    <button (click)="toggleFiltro('utenti')"
+            [class.active]="isActive('utenti')">
+      Utenti
+    </button>
+
+    <button (click)="toggleFiltro('eventi')"
+            [class.active]="isActive('eventi')">
+      Eventi
+    </button>
+
+    <button (click)="toggleFiltro('prenotazioni')"
+            [class.active]="isActive('prenotazioni')">
+      Prenotazioni
+    </button>
+
+    <button (click)="toggleFiltro('recensioni')"
+            [class.active]="isActive('recensioni')">
+      Recensioni
+    </button>
+
+  </div>
+
+</div>
+
+
+
+
+<!-- ===================== -->
+<!-- GESTIONE UTENTI -->
+<!-- ===================== -->
+<div *ngIf="filtriSelezionati.length === 0 || isActive('utenti')">
+
+<div class="modal-backdrop" *ngIf="showFormUtente">
+
+  <div class="modal-box">
+
+    <h2>Nuovo Utente</h2>
+
+    <input [(ngModel)]="nuovoUtente.nome" placeholder="Nome">
+    <input [(ngModel)]="nuovoUtente.cognome" placeholder="Cognome">
+    <input [(ngModel)]="nuovoUtente.email" placeholder="Email">
+    <input [(ngModel)]="nuovoUtente.password" type="password" placeholder="Password">
+
+    <select [(ngModel)]="nuovoUtente.ruolo">
+      <option [ngValue]="null" disabled>Seleziona ruolo</option>
+      <option [ngValue]="'Utente'">Utente</option>
+      <option [ngValue]="'ADMIN'">ADMIN</option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn-save" (click)="aggiungiUtente()">Salva</button>
+      <button class="btn-cancel" (click)="chiudiFormUtente()">Annulla</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="admin-container">
+
+  <h1 class="admin-title">Gestione Utenti</h1>
+
+  <div class="actions-header">
+  <button class="btn-azione btn-aggiungi" (click)="apriFormUtente()">
+    + Aggiungi Utente
+  </button>
+  </div>
+
+
+  <table class="admin-table">
+
+    <thead>
+    <tr>
+      <th>Cognome</th>
+      <th>Nome</th>
+      <th class="col-email">Email</th>
+      <th>Ruolo</th>
+      <th>Azioni</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let u of utenti"
+        [class.editing-row]="utenteInModifica?.id === u.id">
+
+      <td>
+          <span *ngIf="!utenteInModifica || utenteInModifica.id !== u.id">
+            {{ u.cognome }}
+          </span>
+
+        <div *ngIf="utenteInModifica && utenteInModifica.id === u.id">
+          <input [(ngModel)]="utenteInModifica.cognome">
+        </div>
+      </td>
+
+      <td>
+          <span *ngIf="!utenteInModifica || utenteInModifica.id !== u.id">
+            {{ u.nome }}
+          </span>
+
+        <input *ngIf="utenteInModifica && utenteInModifica.id === u.id"
+               [(ngModel)]="utenteInModifica.nome">
+      </td>
+
+      <td>
+          <span *ngIf="!utenteInModifica || utenteInModifica.id !== u.id" class="col-email">
+            {{ u.email }}
+          </span>
+
+        <input *ngIf="utenteInModifica && utenteInModifica.id === u.id"
+               [(ngModel)]="utenteInModifica.email">
+      </td>
+
+      <td>
+          <span *ngIf="!utenteInModifica || utenteInModifica.id !== u.id">
+            {{ u.ruolo }}
+          </span>
+
+        <select *ngIf="utenteInModifica && utenteInModifica.id === u.id"
+                [(ngModel)]="utenteInModifica.ruolo">
+          <option value="ADMIN">ADMIN</option>
+          <option value="Utente">Utente</option>
+        </select>
+      </td>
+
+      <td>
+        <ng-container *ngIf="!utenteInModifica || utenteInModifica.id !== u.id">
+
+          <button class="btn-azione btn-modifica" (click)="apriModifica(u)" title="Modifica">
+            ✏️
+          </button>
+
+          <button class="btn-azione btn-elimina" (click)="eliminaUtente(u.id)" title="Elimina">
+            🗑️
+          </button>
+
+        </ng-container>
+
+        <ng-container *ngIf="utenteInModifica && utenteInModifica.id === u.id">
+
+          <button class="btn-azione btn-salva" (click)="salvaModifica()">
+            Salva
+          </button>
+
+          <button class="btn-azione btn-cancel" (click)="utenteInModifica = null">
+            Annulla
+          </button>
+
+        </ng-container>
+
+      </td>
+
+    </tr>
+    </tbody>
+
+  </table>
+</div>
+
+</div>
+
+
+
+<!-- ===================== -->
+<!-- GESTIONE EVENTI -->
+<!-- ===================== -->
+
+<div *ngIf="filtriSelezionati.length === 0 || isActive('eventi')">
+
+
+<div class="modal-backdrop" *ngIf="showFormEvento">
+
+  <div class="modal-box">
+
+    <h2>Nuovo Evento</h2>
+
+    <input [(ngModel)]="nuovoEvento.titolo" placeholder="Titolo">
+    <input [(ngModel)]="nuovoEvento.categoria" placeholder="Categoria">
+    <textarea [(ngModel)]="nuovoEvento.descrizione" placeholder="Descrizione"></textarea>
+
+    <input [(ngModel)]="nuovoEvento.dataEvento" type="date" placeholder="Data">
+    <input [(ngModel)]="nuovoEvento.luogoEvento" placeholder="Luogo">
+    <input [(ngModel)]="nuovoEvento.postiDisponibili" type="number" placeholder="Posti disponibili">
+
+    <div class="modal-actions">
+      <button class="btn-save" (click)="aggiungiEvento()">Salva</button>
+      <button class="btn-cancel" (click)="chiudiFormEvento()">Annulla</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="admin-container">
+
+  <h1 class="admin-title">Gestione Eventi</h1>
+
+  <div class="actions-header">
+    <button class="btn-azione btn-aggiungi" (click)="apriFormEvento()">
+      + Aggiungi Evento
+    </button>
+  </div>
+
+  <table class="admin-table">
+
+    <thead>
+    <tr>
+      <th>Titolo</th>
+      <th>Categoria</th>
+      <th class="col-descrizione">Descrizione</th>
+      <th>Data</th>
+      <th>Luogo</th>
+      <th>Posti</th>
+      <th>Azioni</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr *ngFor="let e of eventi"
+        [class.editing-row]="eventiInModifica?.id === e.id">
+
+      <!-- TITOLO -->
+      <td>
+        <span *ngIf="!eventiInModifica || eventiInModifica.id !== e.id">
+          {{ e.titolo }}
+        </span>
+
+        <div *ngIf="eventiInModifica && eventiInModifica.id === e.id">
+          <input [(ngModel)]="eventiInModifica.titolo">
+        </div>
+      </td>
+
+      <!-- CATEGORIA -->
+      <td>
+        <span *ngIf="!eventiInModifica || eventiInModifica.id !== e.id">
+          {{ e.categoria }}
+        </span>
+
+        <input *ngIf="eventiInModifica && eventiInModifica.id === e.id"
+               [(ngModel)]="eventiInModifica.categoria">
+      </td>
+
+      <!-- DESCRIZIONE -->
+      <td>
+        <span *ngIf="!eventiInModifica || eventiInModifica.id !== e.id " class="col-descrizione" >
+          {{ e.descrizione }}
+        </span>
+
+        <textarea *ngIf="eventiInModifica && eventiInModifica.id === e.id"
+                  [(ngModel)]="eventiInModifica.descrizione"></textarea>
+      </td>
+
+      <!-- DATA -->
+      <td>
+        <span *ngIf="!eventiInModifica || eventiInModifica.id !== e.id">
+          {{ e.dataEvento | date:'dd/MM/yyyy' }}
+        </span>
+
+        <input *ngIf="eventiInModifica && eventiInModifica.id === e.id"
+               type="date"
+               [(ngModel)]="eventiInModifica.dataEvento">
+      </td>
+
+      <!-- LUOGO -->
+      <td>
+        <span *ngIf="!eventiInModifica || eventiInModifica.id !== e.id">
+          {{ e.luogoEvento }}
+        </span>
+
+        <input *ngIf="eventiInModifica && eventiInModifica.id === e.id"
+               [(ngModel)]="eventiInModifica.luogoEvento">
+      </td>
+
+      <!-- POSTI -->
+      <td>
+        <span *ngIf="!eventiInModifica || eventiInModifica.id !== e.id">
+          {{ e.postiDisponibili }}
+        </span>
+
+        <input *ngIf="eventiInModifica && eventiInModifica.id === e.id"
+               type="number"
+               [(ngModel)]="eventiInModifica.postiDisponibili">
+      </td>
+
+      <!-- AZIONI -->
+      <td>
+
+        <ng-container *ngIf="!eventiInModifica || eventiInModifica.id !== e.id">
+          <div class="bottoni-stile">
+          <button class="btn-azione btn-modifica"
+                  (click)="apriModificaEvento(e)" title="Modifica">
+            ✏️
+          </button>
+
+          <button class="btn-azione btn-elimina"
+                  (click)="eliminaEvento(e.id)" title="Elimina">
+            🗑️
+          </button>
+          </div>
+
+        </ng-container>
+
+        <ng-container *ngIf="eventiInModifica && eventiInModifica.id === e.id">
+
+          <button class="btn-azione btn-salva"
+                  (click)="salvaEvento()">
+            Salva
+          </button>
+
+          <button class="btn-azione btn-cancel"
+                  (click)="eventiInModifica = null">
+            Annulla
+          </button>
+
+        </ng-container>
+
+      </td>
+
+    </tr>
+
+    </tbody>
+
+  </table>
+</div>
+</div>
+
+
+
+<!-- ===================== -->
+<!-- GESTIONE PRENOTAZIONI -->
+<!-- ===================== -->
+
+<div *ngIf="filtriSelezionati.length === 0 || isActive('prenotazioni')">
+
+  <!-- MODAL NUOVA PRENOTAZIONE -->
+  <div class="modal-backdrop" *ngIf="showFormPrenotazione">
+
+    <div class="modal-box">
+
+      <h2>Nuova Prenotazione</h2>
+
+      <!-- UTENTE -->
+      <select [(ngModel)]="nuovaPrenotazione.utenteId" >
+        <option [ngValue] = 'null' disabled>
+          Seleziona un utente
+        </option>
+        <option *ngFor="let u of utenti" [ngValue]="u.id">
+          {{ u.nome }} {{ u.cognome }}
+        </option>
+      </select>
+
+      <!-- EVENTO -->
+      <select [(ngModel)]="nuovaPrenotazione.eventoId">
+        <option [ngValue] = 'null' disabled>
+          Seleziona un evento
+        </option>
+        <option *ngFor="let e of eventi" [ngValue]="e.id">
+          {{ e.titolo }}
+        </option>
+      </select>
+
+      <div class="modal-actions">
+        <button class="btn-save" (click)="creaPrenotazione()">Salva</button>
+        <button class="btn-cancel" (click)="showFormPrenotazione = false">Annulla</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TABELLA -->
+  <div class="admin-container">
+
+    <h1 class="admin-title">Gestione Prenotazioni</h1>
+
+    <div class="actions-header">
+      <button class="btn-azione btn-aggiungi" (click)="apriFormPrenotazione()">
+        + Aggiungi Prenotazione
+      </button>
+    </div>
+
+    <table class="admin-table">
+
+      <thead>
+      <tr>
+        <th>Evento</th>
+        <th>Data</th>
+        <th>Utente</th>
+        <th class="col-email">Email</th>
+        <th>Azioni</th>
+      </tr>
+      </thead>
+
+      <tbody>
+
+      <tr *ngFor="let p of prenotazioni$ | async"
+          [class.editing-row]="prenotazioneInModifica?.Id === p.Id">
+
+        <!-- EVENTO -->
+        <td>
+          <span *ngIf="!prenotazioneInModifica || prenotazioneInModifica.Id !== p.Id">
+            {{ p.nomeEvento }}
+          </span>
+
+          <select *ngIf="prenotazioneInModifica && prenotazioneInModifica.Id === p.Id"
+                  [(ngModel)]="prenotazioneInModifica.eventoId">
+
+            <option *ngFor="let e of eventi" [ngValue]="e.id">
+              {{ e.titolo }}
+            </option>
+
+          </select>
+        </td>
+
+        <!-- DATA -->
+        <td>
+          {{ p.dataEvento | date:'dd/MM/yyyy' }}
+        </td>
+
+        <!-- CLIENTE -->
+        <td>
+          {{ p.nomeCliente }} {{ p.cognomeCliente }}
+        </td>
+
+        <!-- EMAIL -->
+        <td class="col-email">
+          {{ p.emailCliente }}
+        </td>
+
+        <!-- AZIONI -->
+        <td>
+
+          <ng-container *ngIf="!prenotazioneInModifica || prenotazioneInModifica.Id !== p.Id">
+
+            <button class="btn-azione btn-modifica"
+                    (click)="apriModificaPrenotazione(p)">
+              ✏️
+            </button>
+
+            <button class="btn-azione btn-elimina"
+                    (click)="eliminaPrenotazione(p.Id)">
+              🗑️
+            </button>
+
+          </ng-container>
+
+          <ng-container *ngIf="prenotazioneInModifica && prenotazioneInModifica.Id === p.Id">
+
+            <button class="btn-azione btn-salva"
+                    (click)="salvaPrenotazione()">
+              Salva
+            </button>
+
+            <button class="btn-azione btn-cancel"
+                    (click)="chiudiFormPrenotazione()">
+              Annulla
+            </button>
+
+          </ng-container>
+
+        </td>
+
+      </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- GESTIONE RECENSIONI -->
+
+<!-- MODAL NUOVA RECENSIONE -->
+<div class="modal-backdrop" *ngIf="showFormRecensione">
+
+  <div class="modal-box">
+
+    <h2>Nuova Recensione</h2>
+
+
+    <select [(ngModel)]="nuovaRecensione.voto">
+
+      <option [ngValue]="1">⭐</option>
+      <option [ngValue]="2">⭐⭐</option>
+      <option [ngValue]="3">⭐⭐⭐</option>
+      <option [ngValue]="4">⭐⭐⭐⭐</option>
+      <option [ngValue]="5">⭐⭐⭐⭐⭐</option>
+
+    </select>
+
+
+    <!-- COMMENTO -->
+    <textarea
+      placeholder="Inserisci il commento"
+      [(ngModel)]="nuovaRecensione.commento">
+    </textarea>
+
+
+    <div class="modal-actions">
+
+      <button class="btn-save"
+              (click)="creaRecensione()">
+        Salva
+      </button>
+
+
+      <button class="btn-cancel"
+              (click)="showFormRecensione = false">
+        Annulla
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="admin-container">
+
+  <h1 class="admin-title">Gestione Recensioni</h1>
+
+  <div class="actions-header">
+    <button class="btn-azione btn-aggiungi" (click)="apriFormRecensione()">
+      + Aggiungi Recensione
+    </button>
+  </div>
+
+
+
+
+  <table class="admin-table">
+
+    <thead>
+    <tr>
+      <th>Utente</th>
+      <th class="col-email">Email</th>
+      <th>Voto</th>
+      <th class="col-commento">Commento</th>
+      <th>Azioni</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let recensione of recensioni$ | async"
+        [class.editing-row]="recensioneInModifica?.id === recensione.id">
+
+
+      <!-- UTENTE -->
+      <td>
+        {{ recensione.utente.cognome }} {{ recensione.utente.nome }}
+      </td>
+
+
+      <!-- EMAIL -->
+      <td class="col-email">
+        {{ recensione.utente.email }}
+      </td>
+
+      <!-- VOTO -->
+      <td>
+
+ <span *ngIf="!recensioneInModifica || recensioneInModifica.id !== recensione.id">
+  {{ '⭐'.repeat(recensione.voto) }}
+</span>
+
+
+        <select
+          *ngIf="recensioneInModifica && recensioneInModifica.id === recensione.id"
+          [(ngModel)]="recensioneInModifica.voto">
+
+          <option [ngValue]="1">⭐</option>
+          <option [ngValue]="2">⭐⭐</option>
+          <option [ngValue]="3">⭐⭐⭐</option>
+          <option [ngValue]="4">⭐⭐⭐⭐</option>
+          <option [ngValue]="5">⭐⭐⭐⭐⭐</option>
+
+        </select>
+
+      </td>
+
+
+      <!-- COMMENTO -->
+      <td>
+
+    <span *ngIf="!recensioneInModifica || recensioneInModifica.id !== recensione.id" class="col-commento">
+      {{ recensione.commento }}
+    </span>
+
+
+        <textarea
+          *ngIf="recensioneInModifica && recensioneInModifica.id === recensione.id"
+          [(ngModel)]="recensioneInModifica.commento">
+    </textarea>
+
+      </td>
+
+
+      <!-- AZIONI -->
+      <td>
+
+
+        <button
+          *ngIf="!recensioneInModifica || recensioneInModifica.id !== recensione.id"
+          class="btn-azione btn-modifica"
+          (click)="apriModificaRecensione(recensione)">
+          ✏️
+        </button>
+
+
+        <button
+          *ngIf="recensioneInModifica?.id === recensione.id"
+          class="btn-azione btn-salva"
+          (click)="salvaModificaRecensione()">
+          Salva
+        </button>
+
+
+        <button
+          *ngIf="recensioneInModifica?.id === recensione.id"
+          class="btn-azione btn-cancel"
+          (click)="annullaModificaRecensione()">
+          Annulla
+        </button>
+
+
+        <button
+          *ngIf="!recensioneInModifica || recensioneInModifica.id !== recensione.id"
+          class="btn-azione btn-elimina"
+          (click)="eliminaRecensione(recensione.id)">
+          🗑️
+        </button>
+
+
+      </td>
+
+    </tr>
+
+
+
+
+    </tbody>
+
+  </table>
+
+
+</div>
+</div>

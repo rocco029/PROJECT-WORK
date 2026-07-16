@@ -1,0 +1,104 @@
+<div *ngIf="!loading && dashboard as d" class="dashboard">
+  <div class="kpi-row">
+
+    <div class="kpi-card">
+      <div class="icon blue">👤</div>
+      <div>
+        <div class="label">Utenti registrati</div>
+        <div class="value">{{d.totaleUtenti}}</div>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="icon green">📅</div>
+      <div>
+        <div class="label">Eventi disponibili</div>
+        <div class="value">{{d.totaleEventi}}</div>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="icon orange">✔</div>
+      <div>
+        <div class="label">Prenotazioni effettuate</div>
+        <div class="value">{{d.totalePrenotazioni}}</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-card">
+
+    <div class="hero-left">
+      <div class="tag">⭐ Evento più prenotato</div>
+
+      <div class="title">
+        {{d.eventiPiuPrenotati?.[0] || 'Nessun evento' }}
+      </div>
+
+      <div class="sub">
+        Numero massimo di prenotazioni: {{d.maxPrenotazioni}}
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="calendar">📅</div>
+    </div>
+
+  </div>
+
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="titolo-Pevento">
+      <div class="card-title">Evento</div>
+      <span class="card-title">N° Pren.</span>
+      </div>
+
+      <div class="list">
+
+        <div *ngFor="let p of prenotazioniEvento" class="row">
+          <span>{{p.evento}}</span>
+          <span class="badge">{{p.prenotazioni}}</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-title">Ultime prenotazioni</div>
+
+      <div class="list">
+
+        <div *ngFor="let u of ultimePrenotazioni" class="row-user">
+
+          <div class="user">
+            <div class="avatar">
+              {{u.utente?.charAt(0) || '?' }}
+            </div>
+
+            <div>
+              <div class="name">{{ u.utente }}</div>
+
+              <div class="event">{{ u.evento }}</div>
+            </div>
+            </div>
+
+              <div class="date">
+                {{ u.dataPrenotazione | date:'dd/MM/yyyy HH:mm:ss' }}
+              </div>
+
+            </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

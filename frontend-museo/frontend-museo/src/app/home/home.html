@@ -1,0 +1,134 @@
+
+<section class="home-hero">
+  <div class="hero-content">
+    <h1>Museum of History & Art</h1>
+    <h2>Dalle origini della Terra ai capolavori dell'umanità</h2>
+    <p>
+      Varca la soglia e lasciati trasportare in un viaggio attraverso i secoli.<br>
+      Tra reperti inestimabili, straordinarie opere d'arte e preziosi minerali,<br>
+      il <strong> Museum of History & Art</strong> <br>ti invita a scoprire la storia della Terra e dell'umanità,
+      <br>dall'era dei dinosauri ai capolavori che hanno segnato il tempo.
+
+    </p>
+    <a routerLink="/eventi" class="btn-prenota">Prenota la tua visita</a>
+  </div>
+</section>
+
+
+
+<section class="galleria-home">
+  <h2>Opere in Evidenza</h2>
+  <div class="grid-opere">
+    <div class="card-opera" *ngFor="let opera of opereInEvidenza" (click)="openModal(opera)">
+      <div class="img-wrapper">
+        <img [src]="opera.img" [alt]="opera.titolo">
+      </div>
+      <h3>{{ opera.titolo }}</h3>
+      <p>{{ opera.autore }}</p>
+  </div>
+  </div>
+</section>
+
+<div class="modal-overlay" *ngIf="selectedOpera" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeModal()">×</button>
+    <img [src]="selectedOpera.img" [alt]="selectedOpera.titolo">
+    <h2>{{ selectedOpera.titolo }}</h2>
+    <p style="color: #666; font-style: italic;">{{ selectedOpera.autore }}</p>
+    <div class="modal-descrizione">
+
+      <p> {{selectedOpera.descrizione}}</p>
+    </div>
+</div>
+</div>
+
+
+<section class="info-sezione">
+  <div class="info-box">
+    <h3>Orari di Apertura</h3>
+    <p>Lunedi - Sabato<br>09:00 - 19:00</p>
+  </div>
+  <div class="info-box">
+    <h3>Tariffe</h3>
+    <p>Intero: €12,00<br>Ridotto: €8,00</p>
+  </div>
+  <div class="info-box">
+    <h3>Contatti</h3>
+    <p>Museum of History & Art<br>info@museumhistoryandart.it</p>
+  </div>
+</section>
+
+<section class="input-container">
+  <h1>Lascia una recensione</h1>
+  <div class="form-wrapper">
+
+    <label for="voto">Voto:</label>
+    <select id="voto" [(ngModel)]="nuovoFeedback.voto">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+    </select>
+
+    <input type="text"
+           placeholder="Scrivi il tuo commento..."
+           [(ngModel)]="nuovoFeedback.commento">
+
+
+    <button (click)="inviaFeedback()">Invia Recensione</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage}}
+  </div>
+
+</section>
+
+
+
+<section class="output-container">
+  <h2>Recensioni dei visitatori</h2>
+
+  <div class="scroll-container">
+    <div class="griglia-recensioni" *ngIf="listaFeedback.length > 0; else noRecensioni">
+
+      <div *ngFor="let f of listaFeedback" class="recensione-item">
+        <div class="header-recensione">
+          <strong>{{f.utente.cognome}} {{f.utente.nome}}</strong>
+          <small>{{f.voto}} / 5 ⭐</small>
+        </div>
+        <p>{{f.commento}}</p>
+        <button *ngIf="isAdmin()" (click)="elimina(f.id)" class="btn-delete">Elimina</button>
+      </div>
+
+    </div>
+  </div>
+
+  <ng-template #noRecensioni>
+    <p>Ancora nessuna recensione.</p>
+  </ng-template>
+</section>
+
+<footer class="footer">
+  <div class="footer-item">
+    <a href="https://facebook.com/MuseumOfHistory&Art" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/facebook.png" alt="Facebook">
+      <h3>Facebook</h3>
+    </a>
+  </div>
+
+  <div class="footer-item">
+    <a href="https://instagram.com/MuseumOfHistory&Art" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/instagram.png" alt="Instagram">
+      <h3>Instagram</h3>
+    </a>
+  </div>
+
+  <div class="footer-item">
+    <a href="https://tiktok.com/MuseumOfHistory&Art" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/tiktok.png" alt="Tiktok">
+      <h3>TikTok</h3>
+    </a>
+  </div>
+</footer>

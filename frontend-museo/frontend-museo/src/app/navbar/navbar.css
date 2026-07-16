@@ -1,0 +1,166 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #36454F;
+  padding: 15px 5%;
+  color: #ffffff;
+  border-bottom: 2px solid #9C968F;
+}
+
+.logo h1 {
+  font-family: 'Tenor sans', cursive;
+  font-size: 1.4rem;
+  margin: 0;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin: 0;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  font-family: 'Tenor sans', cursive;
+
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.login-nav-btn {
+  border: 1px solid #ffffff;
+  padding: 6px 18px;
+  border-radius: 2px;
+  cursor: pointer;
+  background: transparent;
+  color: #ffffff;
+  transition: all 0.4s ease;
+}
+
+.login-nav-btn:hover {
+  background-color: steelblue;
+  color: #2c2926;
+  border-color: #a8947a;
+}
+
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.3s ease;
+}
+
+.logo-link:hover {
+  opacity: 0.8;
+}
+
+/* =======================
+   RESPONSIVE NAVBAR
+======================= */
+
+
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 15px 25px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+
+  .logo h1 {
+    font-size: 1.2rem;
+  }
+
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+
+  .nav-links a {
+    font-size: 0.8rem;
+  }
+
+}
+
+
+
+@media (max-width: 600px) {
+
+
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+  }
+
+
+  .logo h1 {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    padding: 0;
+  }
+
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+
+  .nav-links a {
+    display: block;
+    font-size: 0.85rem;
+  }
+
+
+  .login-nav-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+}
+
+
+
+@media (max-width: 360px) {
+
+
+  .logo h1 {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+
+  .nav-links {
+    gap: 10px;
+  }
+
+
+  .login-nav-btn {
+    font-size: 0.8rem;
+  }
+
+}

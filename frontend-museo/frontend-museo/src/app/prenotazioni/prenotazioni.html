@@ -1,0 +1,42 @@
+
+<div class="prenotazioni-container">
+  <header>
+    <h1>{{ ruolo === 'ADMIN' ? 'Gestione Prenotazioni' : 'Le mie Prenotazioni' }}</h1>    <p>Ecco l'elenco dei tuoi eventi prenotati:</p>
+  </header>
+
+  <div *ngIf="listaPrenotazioni$ | async as lista; else loading">
+
+    <div *ngIf="lista.length > 0; else emptyState" class="grid-prenotazioni">
+      <div *ngFor="let p of lista" class="card">
+        <div class="card-top">
+          <span class="badge">Confermato</span>
+        </div>
+        <div class="card-content">
+          <h3>{{ p.evento?.titolo || 'Evento' }}</h3>
+          <p class="data"><i class="fa fa-calendar"></i> 📅 {{ p.dataPrenotazione | date:'dd/MM/yyyy' }}</p>
+          <p class="luogo">📍 {{ p.evento?.luogoEvento || 'Luogo da definire' }}</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn-elimina" (click)="elimina(p.Id)">
+            <i class="fa fa-trash"></i> Elimina
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <p>Non hai ancora effettuato prenotazioni.</p>
+        <a routerLink="/eventi" class="btn-link">Sfoglia eventi</a>
+      </div>
+    </ng-template>
+
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="loader">
+    <div class="spinner"></div>
+    <p>Caricamento prenotazioni...</p>
+  </div>
+</ng-template>

@@ -1,0 +1,74 @@
+<div class="eventi-container">
+  <h1>Programmazione Eventi</h1>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Cerca per nome..." (input)="filtraPerNome($event)">
+
+    <select (change)="filtraPerCategoria($event)">
+      <option value="">Tutte le categorie</option>
+      <option value="Conferenza">Conferenza</option>
+      <option value="Visita Guidata">Visita Guidata</option>
+      <option value="Laboratorio">Laboratorio</option>
+      <option value="Mostra Temporanea">Mostra Temporanea</option>
+    </select>
+
+    <label>
+      <input type="checkbox" (change)="toggleFuturi($event)"> Solo eventi futuri
+    </label>
+  </div>
+
+  <div class="cards-grid">
+    <div *ngFor="let evento of listaEventi" class="card">
+      <div class="card-header">
+        <h3>{{ evento.titolo }}</h3>
+        <span class="badge">{{ evento.categoria }}</span>
+      </div>
+
+      <div class="card-body">
+        <p class="descrizione">{{ evento.descrizione }}</p>
+        <div class="info-grid">
+          <p><strong>📍 Luogo:</strong> {{ evento.luogoEvento }}</p>
+          <p><strong>📅 Data:</strong> {{ evento.dataEvento | date:'dd/MM/yyyy' }}</p>
+          <p><strong>🎟️ Posti disp.:</strong> {{ evento.postiDisponibili }}</p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button
+          class="btn-prenota"
+          (click)="prenotaEvento(evento)"
+          [disabled]="isCaricando[evento.id]
+             || evento.postiDisponibili === 0
+             || messaggiPrenotazione[evento.id]?.tipo === 'success'">
+
+
+          <span *ngIf="isCaricando[evento.id]">
+            <i class="spinner-icon"></i> Attendere...
+          </span>
+
+          <span *ngIf="!isCaricando[evento.id]">  {{
+        evento.postiDisponibili === 0
+          ? 'Evento Completo'
+          : messaggiPrenotazione[evento.id]?.tipo === 'success'
+            ? 'Prenotato'
+            : 'Prenota Ora'
+      }}
+</span>
+        </button>
+
+        <div *ngIf="messaggiPrenotazione[evento.id]"
+             [ngClass]="{
+         'success-msg': messaggiPrenotazione[evento.id].tipo === 'success',
+         'error-msg': messaggiPrenotazione[evento.id].tipo === 'error'
+       }">
+          {{ messaggiPrenotazione[evento.id].testo }}
+        </div>
+
+    </div>
+  </div>
+
+
+</div>
+</div>
+
+

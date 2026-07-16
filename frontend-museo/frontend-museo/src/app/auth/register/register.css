@@ -1,0 +1,178 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #fcf9f5;
+  font-family: 'Georgia', serif;
+  min-height: 100vh;
+}
+
+
+.login-box {
+  background: #ffffff;
+  padding: 40px;
+  border: 1px solid steelblue;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.login-box h2 {
+  color: black;
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 2px solid steelblue;
+  padding-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 400;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2c2926;
+  font-size: 0.95rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid steelblue;
+  box-sizing: border-box;
+  font-family: 'Georgia', serif;
+}
+
+.input-group input:focus {
+  border-color: #a8947a;
+  outline: none;
+}
+
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #36454F;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: steelblue;
+  color: #fff;
+}
+
+.error-message {
+  display: block;
+  margin-top: 15px;
+  padding: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  color: #8b0000;
+  background-color: #fcebeb;
+  border: 1px solid #8b0000;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+
+.forgot-password {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+.forgot-password a {
+  color: #2c2926;
+  text-decoration: underline;
+}
+
+/* =======================
+   RESPONSIVE REGISTER
+======================= */
+
+@media (max-width: 600px) {
+
+  .login-container {
+    padding: 30px 15px;
+    min-height: auto;
+  }
+
+
+  .login-box {
+    padding: 25px 20px;
+    max-width: 100%;
+  }
+
+
+  .login-box h2 {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    padding-bottom: 10px;
+  }
+
+
+  .input-group {
+    margin-bottom: 15px;
+  }
+
+
+  .input-group label {
+    font-size: 0.9rem;
+  }
+
+
+  .input-group input {
+    padding: 10px;
+  }
+
+
+  .login-btn {
+    padding: 12px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+
+
+  .error-message {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+
+}
+
+
+@media (max-width: 360px) {
+
+  .login-container {
+    padding: 20px 10px;
+  }
+
+
+  .login-box {
+    padding: 20px 15px;
+  }
+
+
+  .login-box h2 {
+    font-size: 1.2rem;
+  }
+
+
+  .login-btn {
+    font-size: 0.75rem;
+  }
+
+}

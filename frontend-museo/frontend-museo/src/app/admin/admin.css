@@ -1,0 +1,510 @@
+/* =======================
+   LAYOUT PRINCIPALE
+======================= */
+
+.admin-container {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #dcd0c0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  font-family: 'Georgia', serif;
+  position: relative;
+  overflow-x: auto;
+
+
+}
+
+.admin-title {
+  font-size: 2rem;
+  color: black;
+  margin-bottom: 30px;
+  text-align: center;
+  border-bottom: 2px solid steelblue;
+  padding-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+
+}
+
+/* =======================
+   HEADER CON BOTTONE
+======================= */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* =======================
+   TABELLA
+======================= */
+
+.admin-table {
+  width: 100% !important;
+  border-collapse: collapse;
+  table-layout: fixed !important;
+
+}
+
+
+
+.admin-table th {
+  background-color: #36454F;
+  color: #edece8;
+  padding: 14px;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 400;
+
+}
+
+.admin-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e0dcd5;
+  color: #444;
+  vertical-align: middle !important;
+  font-family: 'Tenor Sans', cursive;
+  white-space: normal !important;
+}
+
+.col-descrizione {
+  width: 300px;
+  white-space: normal !important;
+  word-wrap: break-word;
+  overflow: visible !important;
+}
+
+.col-email {
+  width: 250px;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-wrap: break-word;
+}
+
+.col-commento {
+  width: 300px;
+  white-space: normal !important;
+  word-wrap: break-word;
+  overflow: visible !important;
+}
+
+
+.admin-table tr:hover {
+  background-color: #f9f8f6;
+}
+
+/* =======================
+   EDIT MODE
+======================= */
+
+.editing-row {
+  background-color: #f9f8f6;
+}
+
+.cell-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-table td input,
+.admin-table td select,
+.admin-table td textarea {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #dcd0c0;
+  font-family: 'Georgia', serif;
+  box-sizing: border-box;
+}
+
+
+
+
+/* =======================
+   BOTTONI
+======================= */
+
+.btn-azione {
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Georgia', serif;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  transition: 0.3s;
+}
+
+.btn-modifica {
+  background: none;
+  color: white;
+  margin-right: 10px;
+
+}
+
+.btn-modifica:hover {
+  background-color: seagreen;
+}
+
+.btn-salva {
+  background-color: seagreen;
+  color: white;
+  margin-right: 10px;
+
+}
+
+.btn-salva:hover {
+  background-color: seagreen;
+}
+
+.btn-aggiungi{
+  background-color: steelblue;
+  color: white;
+  margin-right: 10px;
+
+}
+
+.btn-aggiungi:hover {
+  background-color: royalblue;
+}
+
+.btn-elimina {
+  background: none;
+  color: white;
+}
+
+.btn-elimina:hover {
+  background-color: #8c3a3a;
+}
+
+.btn-cancel {
+  background-color: #a84a4a;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Georgia', serif;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  transition: 0.3s;
+}
+
+.btn-cancel:hover {
+  background-color: #8c3a3a;
+}
+
+.btn-save {
+  background-color: seagreen;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Georgia', serif;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  transition: 0.3s;
+}
+
+.btn-save:hover {
+  background-color: royalblue;
+}
+/* =======================
+   ACTIONS CELL
+======================= */
+
+.actions-cell {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =======================
+   MODAL
+======================= */
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(44, 41, 38, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #ffffff;
+  padding: 25px;
+  width: 420px;
+  border: 1px solid #dcd0c0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  font-family: 'Georgia', serif;
+}
+
+.modal-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: steelblue;
+  border-bottom: 2px solid steelblue;
+  padding-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.modal-box input,
+.modal-box select,
+.modal-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #dcd0c0;
+  font-family: 'Georgia', serif;
+  box-sizing: border-box;
+}
+
+/* =======================
+   MODAL ACTIONS
+======================= */
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+/* =======================
+   HEADER ACTION BUTTON
+======================= */
+
+.actions-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.admin-table td {
+  height: 60px;
+  vertical-align: middle;
+}
+
+
+
+.cell-edit,
+.admin-table td span {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
+.admin-table td {
+  transition: all 0.15s ease;
+}
+
+.bottoni-stile{
+  display: inline-block;
+
+}
+
+.filtri-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.btn-filtri {
+  position: relative;
+  top: 40px;
+  left: 0;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Georgia', serif;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  transition: 0.3s;
+  background-color: steelblue;
+  color: white;
+  margin-right: 10px;
+}
+
+.filtri-menu {
+  position: absolute;
+  top: 55px;
+
+  min-width: 180px;
+
+  background: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 8px;
+  z-index: 10;
+
+  animation: fadeIn 0.2s ease;
+}
+.filtri-menu button {
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+
+  font-family: 'Georgia', serif;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+
+  background: transparent;
+  border-radius: 6px;
+
+  transition: 0.2s;
+}
+
+.filtri-menu button:hover {
+  background: steelblue;
+  transform: translateX(3px);
+}
+
+.filtri-menu button.active {
+  background: steelblue;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .btn-filtri {
+    left: 170px;
+  }
+}
+
+
+/* =======================
+   RESPONSIVE AGGIUNTO
+======================= */
+
+
+
+@media (max-width: 768px) {
+
+  .admin-container {
+    width: calc(100% - 20px);
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+
+  .admin-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+
+  .admin-table {
+    min-width: 800px;
+  }
+
+
+  .actions-cell {
+    justify-content: flex-start;
+  }
+
+
+  .modal-box {
+    width: calc(100% - 40px);
+    max-width: 420px;
+  }
+
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+
+@media (max-width: 480px) {
+
+
+  .admin-container {
+    padding: 15px;
+  }
+
+
+  .admin-title {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+  }
+
+
+  .btn-azione,
+  .btn-cancel,
+  .btn-save {
+    width: 100%;
+  }
+
+
+  .actions-cell {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+
+  .modal-box {
+    padding: 15px;
+  }
+
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+
+  .filtri-menu {
+    width: 100%;
+    right: 0;
+  }
+
+}
+
+
+@media (max-width: 900px) {
+
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+}
+
+
+

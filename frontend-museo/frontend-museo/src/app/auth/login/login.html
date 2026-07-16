@@ -1,0 +1,31 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Accesso Area Riservata</h2>
+
+    <form (ngSubmit)="login()" #f="ngForm">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" [(ngModel)]="email" required minlength="5" email #emailCtrl="ngModel"/>
+      </div>
+
+     <div class="error-message" *ngIf="emailCtrl.invalid && emailCtrl.touched">Email non valida</div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" [(ngModel)]="password" required minlength="4" #passCtrl="ngModel" />
+      </div>
+
+      <div class="error-message" *ngIf="passCtrl.invalid && passCtrl.touched">La password deve avere almeno 4 caratteri</div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="emailCtrl.invalid || passCtrl.invalid">Accedi</button>
+    </form>
+
+    <p class="forgot-password">
+      <a href="#">Hai dimenticato la password?</a>
+    </p>
+  </div>
+</div>

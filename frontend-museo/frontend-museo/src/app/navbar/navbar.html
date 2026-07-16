@@ -1,0 +1,45 @@
+<nav class="navbar">
+  <div class="logo">
+    <h1>
+      <a routerLink="/home" class="logo-link">
+        Museum of History & Art
+      </a>
+    </h1>
+  </div>
+
+  <ul class="nav-links">
+
+    <li><a routerLink="/home">Home</a></li>
+    <li><a routerLink="/eventi">Eventi</a></li>
+    <li><a routerLink="/prenotazioni">Prenotazioni</a></li>
+
+    <!-- ADMIN -->
+    <li *ngIf="jwt.isAdmin()">
+      <a routerLink="/admin">Pannello Admin</a>
+    </li>
+
+    <li *ngIf="jwt.isAdmin()">
+      <a routerLink="/dashboard">Dashboard</a>
+    </li>
+
+    <!-- LOGGED IN -->
+    <ng-container *ngIf="auth.loggedIn$ | async; else guest">
+
+      <li>
+        <a class="login-nav-btn" (click)="logout()">Logout</a>
+      </li>
+
+    </ng-container>
+
+    <!-- GUEST -->
+    <ng-template #guest>
+      <li>
+        <a routerLink="/login" class="login-nav-btn">Login</a>
+      </li>
+      <li>
+        <a routerLink="/register" class="login-nav-btn">Registrati</a>
+      </li>
+    </ng-template>
+
+  </ul>
+</nav>
