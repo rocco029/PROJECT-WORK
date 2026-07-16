@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # 1. Database MySQL
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: museo
+      MYSQL_ROOT_PASSWORD: admin
+    ports:
+      - "3307:3306"
+    healthcheck: # AGGIUNGI QUESTA PARTE
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Backend Spring Boot
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/museo
+      DB_USER: root
+      DB_PASSWORD: admin
+    ports:
+      - "8080:8080"
+
+  # 3. Frontend Angular
+  frontend:
+    build: ./frontend-museo/frontend-museo
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
